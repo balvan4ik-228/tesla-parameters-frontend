@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  color: #171A20;
+}
+
+body {
+  background: #FFFFFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Контейнер-телефон */
+.screen-container {
+  position: relative;
+  width: 375px;
+  height: 667px;
+  overflow: hidden;
+  background: #FFFFFF;
+  border: 1px solid #D0D1D2;
+}
+
+/* ---------- Лента (DetailPage) ---------- */
+.feed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.feed-video, .feed-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #171A20;
+}
+
+.feed-side {
+  position: absolute;
+  right: 14px;
+  bottom: 210px;
+  width: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+  z-index: 2;
+  text-align: right;
+}
+
+.side-param {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.side-param-label {
+  font-size: 11px;
+  color: #FFFFFF;
+  opacity: 0.75;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); /* Тень */
+}
+
+.side-param-value {
+  font-size: 17px;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); /* Тень */
+}
+
+.side-like, .side-next {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 52px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.side-like svg, .side-next svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: #FFFFFF;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.8)); /* Тень для иконок */
+}
+
+.side-like b, .side-next b {
+  font-size: 12px;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); /* Тень */
+}
+
+.side-next svg {
+  background: #3E6AE1;
+  border-radius: 50%;
+  padding: 6px;
+  width: 36px;
+  height: 36px;
+  filter: none; /* Убираем тень с синего фона кнопки, чтобы не было грязи */
+}
+.side-next:hover svg { background: #3457B2; }
+
+.feed-overlay {
+  position: absolute;
+  left: 0;
+  bottom: 72px;
+  width: 100%;
+  padding: 40px 20px 18px; /* Увеличен верхний отступ для высокого градиента */
+  background: linear-gradient(to top, rgba(23, 26, 32, 0.95) 0%, rgba(23, 26, 32, 0.7) 50%, rgba(23, 26, 32, 0) 100%); /* Плотный градиент */
+  z-index: 2;
+}
+
+.feed-title {
+  font-size: 23px;
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); /* Тень */
+}
+
+.feed-description { margin-top: 8px; }
+.feed-description summary { font-size: 13px; color: #FFFFFF; cursor: pointer; list-style: none; }
+.feed-description summary::-webkit-details-marker { display: none; }
+
+.desc-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.5;
+  color: #FFFFFF;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Тень */
+}
+
+.desc-more, .desc-less {
+  font-weight: 600;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Тень */
+}
+.desc-less { display: none; }
+
+.feed-description[open] .desc-preview,
+.feed-description[open] .desc-more { display: none; }
+.feed-description[open] .desc-less { display: inline; }
+.feed-description summary:hover .desc-more,
+.feed-description summary:hover .desc-less { color: #3E6AE1; }
+
+.desc-full {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  opacity: 0.9;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); /* Тень */
+}
+
+/* ---------- Панель вкладок (TabBar) ---------- */
+.tabbar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 72px;
+  display: flex;
+  background: #171A20;
+  z-index: 3;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8E8E93;
+  cursor: pointer;
+}
+
+.tab svg { width: 22px; height: 22px; fill: none; stroke: #8E8E93; stroke-width: 1.6; stroke-linejoin: round; }
+.tab:hover, .tab-active { color: #FFFFFF; }
+.tab:hover svg, .tab-active svg { stroke: #FFFFFF; }
+
+/* ---------- Плитка (GridPage) ---------- */
+.parameters { width: 100%; height: calc(100% - 72px); overflow-y: auto; background: #FFFFFF; scrollbar-width: none; }
+.parameters::-webkit-scrollbar { display: none; }
+
+.page-title { font-size: 22px; font-weight: 600; padding: 22px 20px 12px; }
+
+.filter { padding: 0 20px 8px; }
+.filter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+.filter-title { font-size: 13px; font-weight: 600; }
+.filter-range { font-size: 13px; font-weight: 600; color: #3E6AE1; }
+
+.slider-pair { display: flex; flex-direction: column; gap: 10px; }
+.slider { width: 100%; -webkit-appearance: none; appearance: none; height: 4px; border-radius: 2px; background: #D0D1D2; }
+.slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #3E6AE1; cursor: pointer; }
+.slider::-moz-range-thumb { width: 20px; height: 20px; border: none; border-radius: 50%; background: #3E6AE1; cursor: pointer; }
+.slider-scale { display: flex; justify-content: space-between; margin: 6px 0 14px; font-size: 11px; color: #5C5E62; }
+
+.wide-button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: #3E6AE1;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.wide-button:hover { background: #3457B2; }
+
+.parameter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 20px; }
+
+.parameter-card {
+  position: relative;
+  padding: 8px;
+  border: 1px solid #D0D1D2;
+  border-radius: 8px;
+  background: #FFFFFF;
+}
+.parameter-card:hover { border-color: #3E6AE1; }
+.parameter-card-link { display: block; text-decoration: none; }
+.parameter-card-image { width: 100%; height: 116px; border-radius: 8px; object-fit: cover; display: block; background: #171A20; }
+.parameter-card-title { margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; color: #171A20; }
+.parameter-card-likes { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; color: #5C5E62; }
+.parameter-card-likes svg { width: 15px; height: 15px; fill: none; stroke: #5C5E62; stroke-width: 1.8; }
