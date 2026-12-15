@@ -34,7 +34,7 @@ export function LoginPage() {
   }
 
   return (
-    <main className="parameters">
+    <main className="parameters tesla-form-page">
       <h1 className="page-title">Вход</h1>
       <Form className="tesla-form" onSubmit={login}>
         {error && <Alert variant="danger">{error}</Alert>}

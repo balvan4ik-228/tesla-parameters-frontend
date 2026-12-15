@@ -2,6 +2,7 @@ import { useState } from 'react';
 import axios, { isAxiosError } from 'axios';
 import { Alert } from 'react-bootstrap';
 import { NavLink, useNavigate } from 'react-router-dom';
+import { pagesMockOnly } from '../deployment';
 import { clearTeslaDriver, setDriverRequest, useTeslaDispatch, useTeslaSelector } from '../store';
 import { teslaRequestError } from '../teslaErrors';
 
@@ -44,13 +45,13 @@ export function TabBar() {
       {error && <Alert className="tesla-tab-error" variant="danger" dismissible onClose={() => setError('')}>{error}</Alert>}
       <nav className="tabbar" aria-label="Основные страницы">
         <NavLink className={tabClass} to="/detail">{icons.feed}<span>Лента</span></NavLink>
-        {driver
+        {!pagesMockOnly && (driver
           ? <NavLink className={tabClass} to="/add">{icons.add}<span>Добавление</span></NavLink>
-          : <button className="tab" type="button" disabled>{icons.add}<span>Добавление</span></button>}
+          : <button className="tab" type="button" disabled>{icons.add}<span>Добавление</span></button>)}
         <NavLink className={tabClass} to="/grid">{icons.grid}<span>Плитка</span></NavLink>
-        {driver
+        {!pagesMockOnly && (driver
           ? <button className="tab" type="button" onClick={logout}>{icons.driver}<span>Выход</span></button>
-          : <NavLink className={tabClass} to="/login">{icons.driver}<span>Вход</span></NavLink>}
+          : <NavLink className={tabClass} to="/login">{icons.driver}<span>Вход</span></NavLink>)}
       </nav>
     </>
   );

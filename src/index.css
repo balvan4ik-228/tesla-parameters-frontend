@@ -1,38 +1,37 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
+  font-family: system-ui, sans-serif;
   color: #171A20;
 }
 
 body {
-  background: #FFFFFF;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
+  background: #f2f3f5;
   overflow: hidden;
 }
 
-/* Контейнер-телефон */
 .screen-container {
+  --tabbar-height: calc(64px + env(safe-area-inset-bottom, 0px));
+  --page-gutter: clamp(14px, 3vw, 36px);
   position: relative;
-  width: 375px;
-  height: 667px;
+  width: 100%;
+  max-width: 1280px;
+  height: 100vh;
+  height: 100dvh;
+  margin-inline: auto;
   overflow: hidden;
   background: #FFFFFF;
-  border: 1px solid #D0D1D2;
 }
 
 /* ---------- Лента (DetailPage) ---------- */
 .feed {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: calc(100% - var(--tabbar-height));
+  background: #171A20;
 }
 
 .feed-video, .feed-image {
@@ -45,13 +44,13 @@ body {
 
 .feed-side {
   position: absolute;
-  right: 14px;
-  bottom: 210px;
+  right: var(--page-gutter);
+  bottom: clamp(120px, 27%, 220px);
   width: 104px;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 18px;
+  gap: clamp(8px, 2.5dvh, 18px);
   z-index: 3;
   text-align: right;
 }
@@ -118,21 +117,21 @@ body {
 .feed-overlay {
   position: absolute;
   left: 0;
-  bottom: 72px;
+  bottom: 0;
   width: 100%;
-  padding: 40px 20px 18px; /* Увеличен верхний отступ для высокого градиента */
+  padding: 40px var(--page-gutter) 18px;
   background: linear-gradient(to top, rgba(23, 26, 32, 0.95) 0%, rgba(23, 26, 32, 0.7) 50%, rgba(23, 26, 32, 0) 100%); /* Плотный градиент */
   z-index: 2;
 }
 
 .feed-title {
-  font-size: 23px;
+  font-size: clamp(20px, 3vw, 32px);
   font-weight: 600;
   color: #FFFFFF;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8); /* Тень */
 }
 
-.feed-description { margin-top: 8px; }
+.feed-description { margin-top: 8px; max-width: 44rem; }
 .feed-description summary { font-size: 13px; color: #FFFFFF; cursor: pointer; list-style: none; }
 .feed-description summary::-webkit-details-marker { display: none; }
 
@@ -175,7 +174,8 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 72px;
+  height: var(--tabbar-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   display: flex;
   background: #171A20;
   z-index: 3;
@@ -200,12 +200,12 @@ body {
 .tab:hover svg, .tab-active svg { stroke: #FFFFFF; }
 
 /* ---------- Плитка (GridPage) ---------- */
-.parameters { width: 100%; height: calc(100% - 72px); overflow-y: auto; background: #FFFFFF; scrollbar-width: none; }
+.parameters { width: 100%; height: calc(100% - var(--tabbar-height)); overflow-y: auto; background: #FFFFFF; }
 .parameters::-webkit-scrollbar { display: none; }
 
-.page-title { font-size: 22px; font-weight: 600; padding: 22px 20px 12px; }
+.page-title { font-size: clamp(21px, 3.5vw, 30px); font-weight: 600; padding: 22px var(--page-gutter) 12px; }
 
-.filter { padding: 0 20px 8px; }
+.filter { max-width: 580px; padding: 0 var(--page-gutter) 8px; }
 .filter-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
 .filter-title { font-size: 13px; font-weight: 600; }
 .filter-range { font-size: 13px; font-weight: 600; color: #3E6AE1; }
@@ -230,10 +230,18 @@ body {
 }
 .wide-button:hover { background: #3457B2; }
 
-.parameter-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 20px; }
+.parameter-grid {
+  --card-columns: 1;
+  --card-gap: clamp(10px, 2vw, 22px);
+  display: grid;
+  grid-template-columns: repeat(var(--card-columns), minmax(0, 1fr));
+  gap: var(--card-gap);
+  padding: 20px var(--page-gutter);
+}
 
 .parameter-card {
   position: relative;
+  min-width: 0;
   padding: 8px;
   border: 1px solid #D0D1D2;
   border-radius: 8px;
@@ -241,8 +249,16 @@ body {
 }
 .parameter-card:hover { border-color: #3E6AE1; }
 .parameter-card-link { display: block; text-decoration: none; }
-.parameter-card-image { width: 100%; height: 116px; border-radius: 8px; object-fit: cover; display: block; background: #171A20; }
-.parameter-card-title { margin-top: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; color: #171A20; }
+.parameter-card-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 224px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #171A20;
+}
+.parameter-card-title { margin-top: 8px; font-size: clamp(13px, 1.65vw, 17px); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
 .parameter-card-likes { display: flex; align-items: center; gap: 5px; margin-top: 6px; font-size: 12px; color: #5C5E62; }
 .parameter-card-likes svg { width: 15px; height: 15px; fill: none; stroke: #5C5E62; stroke-width: 1.8; }
 
@@ -280,7 +296,7 @@ button.side-like:disabled { cursor: default; }
   position: absolute;
   z-index: 4;
   right: 10px;
-  bottom: 75px;
+  bottom: calc(var(--tabbar-height) + 3px);
   left: 10px;
 }
 
@@ -290,16 +306,52 @@ button.side-like:disabled { cursor: default; }
   inset: 12px 12px auto;
 }
 
+.tesla-form-page {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
 .tesla-form {
   display: grid;
   gap: 14px;
-  padding: 0 20px 22px;
+  padding: 0 var(--page-gutter) 22px;
 }
 
 .tesla-draft-media {
   display: block;
   width: 100%;
-  height: 130px;
+  height: clamp(130px, 32vw, 224px);
   border-radius: 8px;
   object-fit: cover;
+}
+
+.install-app {
+  position: absolute;
+  z-index: 4;
+  right: var(--page-gutter);
+  bottom: calc(var(--tabbar-height) + 12px);
+  padding: 10px 16px;
+  border: 1px solid #252830;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+}
+
+@media (min-width: 360px) {
+  .parameter-grid { --card-columns: 2; }
+}
+
+@media (min-width: 640px) {
+  .parameter-grid { --card-columns: 3; }
+  .feed-video, .feed-image { object-fit: contain; }
+}
+
+@media (min-width: 960px) {
+  .parameter-grid { --card-columns: 4; }
+  .feed { max-width: 900px; margin-inline: auto; }
+}
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .feed-side { bottom: 8px; }
+  .feed-overlay { padding-right: 130px; }
 }

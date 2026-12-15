@@ -2,6 +2,7 @@ import { isAxiosError } from 'axios';
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { Api } from './api/tesla-parameters.generated';
 import type { PublishParameterDto } from './api/tesla-parameters.generated';
+import { pagesMockOnly } from './deployment';
 import { mockParameters } from './mock';
 import type { RootState, TeslaCurrentRange } from './store';
 import { isTeslaBackendUnavailable, teslaRequestError } from './teslaErrors';
@@ -17,16 +18,18 @@ export const loadTeslaParameterGrid = createTeslaThunk(
   'teslaParameters/loadGrid',
   async (range: TeslaCurrentRange, { getState, signal, rejectWithValue }) => {
     const guest = getState().tesla.driver === null;
-    try {
-      return (await parametersApi.listTeslaParameters(range, { signal })).data;
-    } catch (error) {
-      if (guest && isTeslaBackendUnavailable(error)) {
-        return mockParameters.filter(({ currentA }) =>
-          currentA !== null && currentA >= range.minCurrent && currentA <= range.maxCurrent,
-        );
+    if (!pagesMockOnly) {
+      try {
+        return (await parametersApi.listTeslaParameters(range, { signal })).data;
+      } catch (error) {
+        if (!guest || !isTeslaBackendUnavailable(error)) {
+          return rejectWithValue(teslaRequestError(error, 'Не удалось загрузить плитку.'));
+        }
       }
-      return rejectWithValue(teslaRequestError(error, 'Не удалось загрузить плитку.'));
     }
+    return mockParameters.filter(({ currentA }) =>
+      currentA !== null && currentA >= range.minCurrent && currentA <= range.maxCurrent,
+    );
   },
 );
 
@@ -36,20 +39,21 @@ export const loadTeslaParameterFeed = createTeslaThunk(
   'teslaParameters/loadFeed',
   async ({ id, next }: TeslaFeedQuery, { getState, signal, rejectWithValue }) => {
     const guest = getState().tesla.driver === null;
-    try {
-      return (await parametersApi.getTeslaParameterFeed({ id, next }, { signal })).data;
-    } catch (error) {
-      if (guest && isTeslaBackendUnavailable(error)) {
-        const parameter = id === undefined
-          ? mockParameters[0]
-          : next
-            ? mockParameters.find((item) => item.id > id) ?? mockParameters[0]
-            : mockParameters.find((item) => item.id === id);
-        if (parameter) return parameter;
-        return rejectWithValue('Параметр Tesla не найден.');
+    if (!pagesMockOnly) {
+      try {
+        return (await parametersApi.getTeslaParameterFeed({ id, next }, { signal })).data;
+      } catch (error) {
+        if (!guest || !isTeslaBackendUnavailable(error)) {
+          return rejectWithValue(teslaRequestError(error, 'Не удалось загрузить ленту.'));
+        }
       }
-      return rejectWithValue(teslaRequestError(error, 'Не удалось загрузить ленту.'));
     }
+    const parameter = id === undefined
+      ? mockParameters[0]
+      : next
+        ? mockParameters.find((item) => item.id > id) ?? mockParameters[0]
+        : mockParameters.find((item) => item.id === id);
+    return parameter ?? rejectWithValue('Параметр Tesla не найден.');
   },
 );
 

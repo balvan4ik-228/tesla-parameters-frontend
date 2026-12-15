@@ -10,7 +10,8 @@ export const mockParameters: TeslaParameterResponse[] = [
     shortDescription: "Частые разгоны и торможения на скорости до 60 км/ч. При торможении мотор работает генератором и возвращает часть энергии в батарею, поэтому средний ток вдвое ниже шоссейного.",
     currentA: 22.5,
     powerW: 9000,
-    imageKey: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=800&q=80",
+    imageKey: "mock/city.jpg",
+    videoKey: "mock/city.mp4",
     likesCount: 1,
   },
   {
@@ -20,7 +21,8 @@ export const mockParameters: TeslaParameterResponse[] = [
     shortDescription: "Равномерное движение на высокой скорости. Основное сопротивление оказывает аэродинамика.",
     currentA: 45.0,
     powerW: 18000,
-    imageKey: "https://images.unsplash.com/photo-1617788138017-80ad40651399?auto=format&fit=crop&w=800&q=80",
+    imageKey: "mock/highway.jpg",
+    videoKey: "mock/highway.mp4",
     likesCount: 3,
   },
   {
@@ -30,7 +32,8 @@ export const mockParameters: TeslaParameterResponse[] = [
     shortDescription: "Тепловой насос потребляет значительную часть энергии. Проблематично не зависит от скорости, поэтому сильно снижает запас хода в пробках.",
     currentA: 10.0,
     powerW: 4000,
-    imageKey: "https://images.unsplash.com/photo-1554744512-d6c603f27c54?auto=format&fit=crop&w=800&q=80",
+    imageKey: "mock/heating.jpg",
+    videoKey: "mock/heating.mp4",
     likesCount: 7,
   },
   {

@@ -61,7 +61,7 @@ export function AddTeslaParameterPage() {
   }
 
   return (
-    <main className="parameters">
+    <main className="parameters tesla-form-page">
       <h1 className="page-title">Добавление параметра</h1>
       {error && <Alert className="mx-3" variant="danger">{error}</Alert>}
       {draft === null && (
