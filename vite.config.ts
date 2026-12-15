@@ -2,14 +2,16 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const pagesBase = '/tesla-parameters-frontend/';
+
 export default defineConfig(({ mode }) => ({
-  base: mode === 'pages' ? '/tesla-parameters-frontend/' : '/',
+  base: mode === 'pages' ? pagesBase : '/',
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
-        id: './',
+        id: mode === 'pages' ? pagesBase : '/',
         name: 'Параметры Tesla',
         short_name: 'Tesla',
         lang: 'ru',
