@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/tesla-parameters-frontend/sw.js', { scope: '/tesla-parameters-frontend/' })})}
